@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day Neha 🌹</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #ff9ac7, #2b0038);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #ffd6ec;
+    text-shadow: 0 0 20px rgba(255, 160, 200, 0.8);
+  }
+
+  .container {
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 40px rgba(255, 77, 166, 0.3);
+    backdrop-filter: blur(10px);
+    width: 90%;
+    max-width: 500px;
+  }
+
+  .rose {
+    font-size: 4rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .typing {
+    font-size: 1.2rem;
+    color: #ffe1f0;
+    margin-top: 10px;
+    white-space: pre-line;
+    border-right: 2px solid #fff;
+    width: fit-content;
+    margin: 15px auto;
+    overflow: hidden;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: #ff4da6;
+    animation: moveUp 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes moveUp {
+    0% {
+      transform: translateY(100vh) scale(0.8);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10vh) scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  /* Falling petals */
+  .petal {
+    position: absolute;
+    background: radial-gradient(circle at 30% 30%, #ff8bb7, #ff2e7a);
+    width: 15px;
+    height: 20px;
+    border-radius: 50% 50% 60% 60%;
+    opacity: 0.9;
+    animation: fall 8s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+
+  /* Glow heart */
+  .big-heart {
+    font-size: 4rem;
+    color: #ff69b4;
+    text-shadow: 0 0 25px #ff4da6, 0 0 50px #ff77c7;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="rose">🌹</div>
+  <h1>Happy Rose Day, Bayko!</h1>
+  <div class="typing" id="typing"></div>
+  <div class="big-heart">❤️</div>
+</div>
+
+<script>
+  // Romantic typing message
+  const text = "You are the rose that makes my world bloom,\nYour smile is my sunshine,\nAnd your heart is my forever home.\n\nHappy Rose Day, Bayko 🌹💖 \n\nI love You More & Moreeee ❤️😘💖";
+  let i = 0;
+  const speed = 60;
+  const typingDiv = document.getElementById("typing");
+
+  function typeWriter() {
+    if (i < text.length) {
+      typingDiv.textContent += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, speed);
+    }
+  }
+
+  window.onload = typeWriter;
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.textContent = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 400);
+
+  // Falling petals
+  function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = 5 + Math.random() * 5 + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 10000);
+  }
+  setInterval(createPetal, 300);
+</script>
+
+</body>
+</html>
